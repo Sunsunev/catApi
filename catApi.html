@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <h1>¿Qué entendi que era o hace una API?</h1>
+
+    <p>
+        Una API es una herramienta que permite que dos programas se comuniquen entre si funciona como un intermediario
+        que recibe una solicitud y devuelve información. Asi lo estamos usando ahora para las imagenes de los gatitos,
+        nostros solicitamos
+        una imagen de gato y la API responde enviando los datos de esa imagen para poder mostrarla en la página.
+    </p>
+
+    <button onclick="obtener()">
+        Mostrar
+    </button>
+    
+    <br><br>
+    <img id="foto" width="300px">
+
+
+
+    <script>
+
+        const imagen = document.getElementById('foto');
+
+        async function obtener() {
+
+            const api = await fetch('https://api.thecatapi.com/v1/images/search');
+            const datos = await api.json();
+
+            imagen.src = datos[0].url;
+        }
+
+        obtener();
+
+    </script>
+
+
+</body>
+
+</html>
